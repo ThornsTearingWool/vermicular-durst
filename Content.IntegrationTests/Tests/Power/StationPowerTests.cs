@@ -69,6 +69,11 @@ public sealed class StationPowerTests
         "Pathway",
         "Whisper",
         "Monarch",
+        "Whalefall",
+        "LoopImp",
+        "OmegaImp",
+        "Geode",
+        "Dash",
 
         // VDS
         "Refsdal",

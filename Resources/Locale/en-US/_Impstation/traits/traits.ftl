@@ -103,6 +103,9 @@ trait-inconsistent-handwriting-desc = For whatever reason, you just can't keep a
 trait-chaos-magic-victim-name = Chaos magic victim
 trait-chaos-magic-victim-desc = At the start of each shift, you will roll 5 random traits or accents, excluding signature fonts.
 
+trait-random-character-name = Random character
+trait-random-character-desc = Every round you are a new person, given a random species, appearance, and name. Selected traits are preserved.
+
 trait-category-randomizers = Randomizers
 
 trait-unadapted-to-space-name = Unadapted to space
@@ -132,3 +135,9 @@ trait-hemorrhage-desc = You lose more blood while bleeding.
 trait-hungry-name = Hungry
 trait-hungry-desc = You skipped breakfast and will get hungry 5x faster than the average humanoid.
                        Incompatible with Kodepiia.
+
+trait-lumbago-name = Lumbago
+trait-lumbago-desc = You have lower back pain that makes pulling slower. Occasionally flares up, causing you to slowdown.
+
+trait-no-vomit-name = No Vomiting
+trait-no-vomit-desc = For some reason, you are incapable of vomiting.

@@ -1,5 +1,6 @@
 using Content.Server._Impstation.StrangeMoods;
 using Content.Server.Administration.Logs;
+using Content.Server.AlertLevel;
 using Content.Server.Announcements.Systems;
 using Content.Server.Atmos.EntitySystems;
 using Content.Server.Atmos.Piping.Components;
@@ -45,11 +46,13 @@ using Robust.Shared.Player;
 using Robust.Shared.Prototypes;
 using Robust.Shared.Random;
 using Robust.Shared.Timing;
+using Content.Shared.Mobs; // Imp
 
 namespace Content.Server._EE.Supermatter.Systems;
 
 public sealed partial class SupermatterSystem : EntitySystem
 {
+    [Dependency] private readonly AlertLevelSystem _alertLevelSystem = default!;
     [Dependency] private readonly AnnouncerSystem _announcer = default!;
     [Dependency] private readonly AppearanceSystem _appearance = default!;
     [Dependency] private readonly AtmosphereSystem _atmosphere = default!;
@@ -139,16 +142,14 @@ public sealed partial class SupermatterSystem : EntitySystem
         HandleStatus(uid, sm);
         HandleSoundLoop(uid, sm);
         HandleAccent(uid, sm);
-
-        if (sm.Power > _config.GetCVar(EECCVars.SupermatterPowerPenaltyThreshold) || sm.Damage > sm.DamagePenaltyPoint)
-        {
-            SupermatterZap(uid, sm);
-            GenerateAnomalies(uid, sm);
-        }
+        GenerateAnomalies(uid, sm);
+        SupermatterZap(uid, sm);
     }
 
     private void OnCollideEvent(EntityUid uid, SupermatterComponent sm, ref StartCollideEvent args)
     {
+        if (sm.IsShard && TryComp<MobStateComponent>(args.OtherEntity, out var mobState) && mobState.CurrentState == MobState.Alive) // Imp
+            return;
         TryCollision(uid, sm, args.OtherEntity, args.OtherBody);
     }
 
@@ -159,6 +160,9 @@ public sealed partial class SupermatterSystem : EntitySystem
 
     private void OnHandInteract(EntityUid uid, SupermatterComponent sm, ref InteractHandEvent args)
     {
+        if (sm.IsShard) // Imp
+            return;
+
         var target = args.User;
 
         if (HasComp<SupermatterImmuneComponent>(target) || HasComp<GodmodeComponent>(target))
@@ -200,7 +204,7 @@ public sealed partial class SupermatterSystem : EntitySystem
 
         if (HasComp<SupermatterDestabalizerComponent>(item))
         {
-            if (sm.DestabilizingCrystal)
+            if (sm.DestabilizingCrystal || sm.IsShard)
                 return;
 
             // Prevent if integrity is below 80%
@@ -228,6 +232,9 @@ public sealed partial class SupermatterSystem : EntitySystem
         // TODO: supermatter scalpel
         if (HasComp<UnremoveableComponent>(item))
         {
+            if (sm.IsShard) // Imp
+                return;
+
             if (!sm.HasBeenPowered)
                 LogFirstPower(uid, sm, target);
 
@@ -306,6 +313,11 @@ public sealed partial class SupermatterSystem : EntitySystem
             colorOverride: Color.Cyan
         );
 
+        var supermatterXform = Transform(uid);
+        var stationUid = _station.GetStationInMap(supermatterXform.MapID);
+        if (stationUid != null)
+            _alertLevelSystem.SetLevel(stationUid.Value, "delta", true, true, true);
+
         _popup.PopupEntity(Loc.GetString("supermatter-destabalize-end"), uid, args.User);
         EntityManager.QueueDeleteEntity(args.Used);
 
@@ -318,7 +330,13 @@ public sealed partial class SupermatterSystem : EntitySystem
         if (!TryComp<GravityWellComponent>(ent, out var gravityWell))
             return;
 
-        var nextPulse = 0.5f * _random.NextFloat(1f, 30f);
+        var randomPulse = 0.5f * _random.NextFloat(1f, 30f);
+        var nextPulse = randomPulse;
+
+        // Weights nextPulse to be closer to 0.5 depending on amount of moles, otherwise randomPulse
+        if (ent.Comp.GasStorage is { })
+            nextPulse = Math.Clamp(randomPulse / (ent.Comp.GasStorage.TotalMoles / 150f), 0.5f, randomPulse);
+
         _gravityWell.SetPulsePeriod(ent, TimeSpan.FromSeconds(nextPulse), gravityWell);
 
         var audioParams = AudioParams.Default.WithMaxDistance(gravityWell.MaxRange);
