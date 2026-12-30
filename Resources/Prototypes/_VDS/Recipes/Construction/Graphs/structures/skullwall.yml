@@ -1,0 +1,17 @@
+- type: constructionGraph
+  id: SkullWall
+  start: start
+  graph:
+    - node: start
+      edges:
+        - to: skullWall
+          completed:
+            - !type:SnapToGrid
+              southRotation: true
+          steps:
+            - material: Bones
+              amount: 5
+              doAfter: 1
+
+    - node: skullWall
+      entity: WallSkull

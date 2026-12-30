@@ -1,0 +1,161 @@
+- type: entity
+  parent: BaseWall
+  id: WallSkull
+  name: skull wall
+  description: Don't lose your map.
+  components:
+  - type: Tag
+    tags:
+      - Wall
+  - type: Damageable
+    damageContainer: StructuralInorganic
+    damageModifierSet: Rock
+  - type: Sprite
+    sprite: _VDS/Structures/Walls/skullwall.rsi
+  - type: Icon
+    sprite: _VDS/Structures/Walls/skullwall.rsi
+  - type: Construction
+    graph: SkullWall
+    node: skullWall
+  - type: Destructible
+    thresholds:
+    - trigger:
+        !type:DamageTrigger
+        damage: 5
+      behaviors:
+      - !type:SpawnEntitiesBehavior
+        spawn:
+          MaterialBones1:
+            min: 3
+            max: 5
+      - !type:PlaySoundBehavior
+        sound:
+          collection: Ronck
+      - !type:DoActsBehavior
+        acts: [ "Destruction" ]
+  - type: IconSmooth
+    key: skullwalls
+    base: skullwall
+
+- type: entity
+  parent: BaseWall
+  id: WoneBrickWall
+  name: teal wone brick wall
+  description: Keeps the home in and the greytide out.
+  components:
+  - type: Sprite
+    sprite: _VDS/Structures/Walls/wonebrickteal.rsi
+  - type: WallReplacementMarker
+  - type: Icon
+    sprite: _VDS/Structures/Walls/wonebrickteal.rsi
+  - type: RCDDeconstructable
+    cost: 6
+    delay: 8
+    fx: EffectRCDDeconstruct8
+  - type: Destructible
+    thresholds:
+    - trigger:
+        !type:DamageTrigger
+        damage: 400
+      behaviors:
+      - !type:DoActsBehavior
+        acts: ["Destruction"]
+      - !type:PlaySoundBehavior
+        sound:
+          collection: MetalSlam
+    - trigger:
+        !type:DamageTrigger
+        damage: 200
+      behaviors:
+      - !type:PlaySoundBehavior
+        sound:
+          collection: MetalSlam
+      - !type:ChangeConstructionNodeBehavior
+        node: girder
+      - !type:DoActsBehavior
+        acts: ["Destruction"]
+  - type: IconSmooth
+    key: wonebricks
+    base: wonebrick
+
+- type: entity
+  parent: BaseWall
+  id: RedWoneBrickWall
+  name: red wone brick wall
+  description: Keeps the home in and the greytide out.
+  components:
+  - type: Sprite
+    sprite: _VDS/Structures/Walls/wonebrickred.rsi
+  - type: WallReplacementMarker
+  - type: Icon
+    sprite: _VDS/Structures/Walls/wonebrickred.rsi
+  - type: RCDDeconstructable
+    cost: 6
+    delay: 8
+    fx: EffectRCDDeconstruct8
+  - type: Destructible
+    thresholds:
+    - trigger:
+        !type:DamageTrigger
+        damage: 400
+      behaviors:
+      - !type:DoActsBehavior
+        acts: ["Destruction"]
+      - !type:PlaySoundBehavior
+        sound:
+          collection: MetalSlam
+    - trigger:
+        !type:DamageTrigger
+        damage: 200
+      behaviors:
+      - !type:PlaySoundBehavior
+        sound:
+          collection: MetalSlam
+      - !type:ChangeConstructionNodeBehavior
+        node: girder
+      - !type:DoActsBehavior
+        acts: ["Destruction"]
+  - type: IconSmooth
+    key: wonebricks
+    base: wonebrick
+
+- type: entity
+  parent: BaseWall
+  id: WhiteWoneBrickWall
+  name: white wone brick wall
+  description: Keeps the home in and the greytide out.
+  components:
+  - type: Sprite
+    sprite: _VDS/Structures/Walls/wonebrickwhite.rsi
+  - type: WallReplacementMarker
+  - type: Icon
+    sprite: _VDS/Structures/Walls/wonebrickwhite.rsi
+  - type: RCDDeconstructable
+    cost: 6
+    delay: 8
+    fx: EffectRCDDeconstruct8
+  - type: Destructible
+    thresholds:
+    - trigger:
+        !type:DamageTrigger
+        damage: 400
+      behaviors:
+      - !type:DoActsBehavior
+        acts: ["Destruction"]
+      - !type:PlaySoundBehavior
+        sound:
+          collection: MetalSlam
+    - trigger:
+        !type:DamageTrigger
+        damage: 200
+      behaviors:
+      - !type:PlaySoundBehavior
+        sound:
+          collection: MetalSlam
+      - !type:ChangeConstructionNodeBehavior
+        node: girder
+      - !type:DoActsBehavior
+        acts: ["Destruction"]
+  - type: IconSmooth
+    key: wonebricks
+    base: wonebrick

@@ -1,0 +1,46 @@
+{
+  "version": 1,
+  "license": "CC-BY-SA-3.0",
+  "copyright": "Sprited by ThornsTearingWool for VDS",
+  "size": {
+    "x": 32,
+    "y": 32
+  },
+  "states": [
+    {
+      "name": "full"
+    },
+    {
+      "name": "skullwall0",
+      "directions": 4
+    },
+    {
+      "name": "skullwall1",
+      "directions": 4
+    },
+    {
+      "name": "skullwall2",
+      "directions": 4
+    },
+    {
+      "name": "skullwall3",
+      "directions": 4
+    },
+    {
+      "name": "skullwall4",
+      "directions": 4
+    },
+    {
+      "name": "skullwall5",
+      "directions": 4
+    },
+    {
+      "name": "skullwall6",
+      "directions": 4
+    },
+    {
+      "name": "skullwall7",
+      "directions": 4
+    }
+  ]
+}

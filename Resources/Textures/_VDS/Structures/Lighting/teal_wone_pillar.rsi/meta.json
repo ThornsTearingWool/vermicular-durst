@@ -1,0 +1,26 @@
+{
+  "version": 1,
+  "size": {
+    "x": 64,
+    "y": 64
+  },
+  "license": "CC-BY-SA-3.0",
+  "copyright": "Sprited by ThornsTearingWool for VDS",
+  "states": [
+    {
+      "name": "broken"
+    },
+    {
+      "name": "burned"
+    },
+    {
+      "name": "base"
+    },
+	  {
+	    "name": "empty"
+	  },
+    {
+       "name": "glow"
+    }
+  ]
+}

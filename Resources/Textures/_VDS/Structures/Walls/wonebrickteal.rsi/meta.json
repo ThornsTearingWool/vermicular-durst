@@ -1,0 +1,46 @@
+{
+    "version": 1,
+    "license": "CC-BY-SA-3.0",
+    "copyright": "Sprited by ThornsTearingWool for VDS",
+    "size": {
+      "x": 32,
+      "y": 32
+    },
+    "states": [
+      {
+        "name": "full"
+      },
+      {
+        "name": "wonebrick0",
+        "directions": 4
+      },
+      {
+        "name": "wonebrick1",
+        "directions": 4
+      },
+      {
+        "name": "wonebrick2",
+        "directions": 4
+      },
+      {
+        "name": "wonebrick3",
+        "directions": 4
+      },
+      {
+        "name": "wonebrick4",
+        "directions": 4
+      },
+      {
+        "name": "wonebrick5",
+        "directions": 4
+      },
+      {
+        "name": "wonebrick6",
+        "directions": 4
+      },
+      {
+        "name": "wonebrick7",
+        "directions": 4
+      }
+    ]
+  }

@@ -1,0 +1,71 @@
+- type: entity
+  parent: BaseStructure
+  id: CryogenicFace
+  name: cryogenic face
+  description: Enchanted with the coldest magic of the Nivean Valleys...
+  components:
+  - type: Anchorable
+    flags:
+    - Anchorable
+  - type: Rotatable
+  - type: Sprite
+    noRot: true
+    sprite: _VDS/Structures/cryoface.rsi # imp
+    layers:
+    - state: cryoface_1
+      map: ["base"]
+
+  - type: UserInterface
+    interfaces:
+      enum.CryostorageUIKey.Key:
+        type: CryostorageBoundUserInterface
+  - type: ActivatableUI
+    key: enum.CryostorageUIKey.Key
+  - type: AccessReader
+    breakOnAccessBreaker: false
+    access: [["Cryogenics"]]
+    examinationText: access-reader-examination-functionality-restricted
+  - type: InteractionOutline
+  - type: Cryostorage
+  - type: Fixtures
+    fixtures:
+      fix1:
+        shape:
+          !type:PhysShapeAabb
+          bounds: "-0.45,-0.45,0.45,0.05"
+        density: 190
+        mask:
+        - TableMask
+  - type: DragInsertContainer
+    containerId: storage
+    entryDelay: 2
+  - type: ExitContainerOnMove
+    containerId: storage
+  - type: PointLight
+    color: "#47f8ff"
+    radius: 3
+    energy: 1
+    castShadows: false
+  - type: ContainerContainer
+    containers:
+      storage: !type:ContainerSlot
+  - type: Appearance
+
+# This one handles all spawns, latejoin and roundstart.
+- type: entity
+  parent: CryogenicFace
+  id: CryogenicFaceSpawner
+  suffix: Spawner, Roundstart AllJobs
+  components:
+  - type: ContainerSpawnPoint
+    containerId: storage
+
+# This one only handles latejoin spawns.
+- type: entity
+  parent: CryogenicFace
+  id: CryogenicFaceSpawnerLateJoin
+  suffix: Spawner, LateJoin
+  components:
+    - type: ContainerSpawnPoint
+      containerId: storage
+      spawnType: LateJoin

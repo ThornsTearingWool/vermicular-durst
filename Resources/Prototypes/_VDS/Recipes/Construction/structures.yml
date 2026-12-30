@@ -1,0 +1,12 @@
+- type: construction
+  id: SkullWall
+  graph: SkullWall
+  startNode: start
+  targetNode: skullWall
+  category: construction-category-structures
+  objectType: Structure
+  placementMode: SnapgridCenter
+  canRotate: false
+  canBuildInImpassable: false
+  conditions:
+    - !type:TileNotBlocked
